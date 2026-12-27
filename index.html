@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Long After Every Star</title>
+  <meta name="description" content="for you, my love.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090909">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Link preview. These need the site's full address. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nepfvak.github.io/long-after-every-star/">
+  <meta property="og:title" content="Long After Every Star">
+  <meta property="og:description" content="for you, my love.">
+  <meta property="og:image" content="https://nepfvak.github.io/long-after-every-star/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A spiral galaxy drawn in small glowing letters">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nepfvak.github.io/long-after-every-star/og.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- Rough, worn-ink edge for the title -->
+  <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="11" result="wave"/>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="torn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 0.34" numOctaves="2" seed="4" result="speck"/>
+      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -11 0 0 0 8.1" result="wear"/>
+      <feComposite in="torn" in2="wear" operator="in"/>
+    </filter>
+  </svg>
+
+  <main id="stage" class="stage">
+    <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+    <canvas id="glow" class="glow" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <button class="edge edge-prev" id="prev" type="button" aria-label="Previous stop"></button>
+    <button class="edge edge-next" id="next" type="button" aria-label="Next stop"></button>
+
+    <!-- main.js fills these from the content object -->
+    <section class="stop stop-title" aria-labelledby="title">
+      <div class="block">
+        <h1 id="title" class="title"></h1>
+        <p id="subtitle" class="subtitle"></p>
+      </div>
+    </section>
+
+    <div id="stanzas" class="stanzas"></div>
+
+    <section class="stop stop-envelope" aria-labelledby="envelope-heading">
+      <h2 id="envelope-heading" class="sr-only">The envelope</h2>
+      <div class="env-place">
+        <button id="envelope" class="envelope" type="button" aria-label="Open the envelope">
+          <span class="env-bob">
+            <canvas class="env-back" aria-hidden="true"></canvas>
+            <span class="env-letter" aria-hidden="true"></span>
+            <canvas class="env-pocket" aria-hidden="true"></canvas>
+            <span class="env-flap" aria-hidden="true">
+              <canvas class="env-flap-out"></canvas>
+              <canvas class="env-flap-in"></canvas>
+            </span>
+            <span class="env-seal" aria-hidden="true">
+              <canvas class="seal-half seal-left"></canvas>
+              <canvas class="seal-half seal-right"></canvas>
+              <canvas class="seal-half seal-heart"></canvas>
+            </span>
+          </span>
+        </button>
+        <p id="caption" class="caption"></p>
+      </div>
+    </section>
+
+    <footer class="hud">
+      <p class="count"><span class="sr-only">Stop </span><span id="count-now">01</span><span aria-hidden="true"> / </span><span class="sr-only"> of </span><span id="count-all">06</span></p>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <button id="hint" class="hint" type="button"></button>
+    </footer>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <div id="letter" class="letter" role="region" aria-labelledby="letter-heading" tabindex="-1" hidden>
+    <article id="paper" class="paper"></article>
+  </div>
+
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+</body>
+</html>
